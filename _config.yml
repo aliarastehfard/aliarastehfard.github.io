@@ -9,7 +9,7 @@ permalink: /blog/:title/
 
 collections:
   posts:
-    output: false
+    output: true
 
 defaults:
   - scope:
