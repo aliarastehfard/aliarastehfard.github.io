@@ -1,14 +1,12 @@
 ---
 layout: home
 title: Ali Arastehfard
-description: Ali Arastehfard is a Ph.D. candidate at the University of Connecticut focused on applied cryptography, privacy-preserving information retrieval, and secure computation.
+description: Ph.D. candidate at UConn researching secure and privacy-preserving computing and trustworthy AI.
 ---
 
 ## About me
 
-Hi! I'm Ali Arastehfard, a Ph.D. candidate at the University of Connecticut specializing in applied cryptography. My research focuses on privacy-preserving information retrieval and secure computation. Recently, I’ve been exploring Private RAG, particularly in the context of scalable private web search.
-
-Beyond my core research, I’m increasingly interested in AI security and have had the opportunity to collaborate on several projects in this area through my lab.
+Hi! I'm Ali Arastehfard, a Ph.D. candidate at the University of Connecticut. My research focuses on secure and privacy-preserving computing, particularly secure knowledge retrieval and trustworthy AI.
 
 Outside of research, I enjoy playing tennis, hiking new trails, and reading books—especially on social and behavioral psychology.
 
