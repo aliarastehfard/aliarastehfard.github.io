@@ -102,6 +102,17 @@ a:focus-visible {
     font-weight: 400;
 }
 
+.site-views {
+    margin: 0 0 var(--space-3);
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+
+.counter-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
 .info ul {
     list-style: none;
     padding: 0;
@@ -228,6 +239,26 @@ a:focus-visible {
     margin-top: 0.5rem;
 }
 
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--soft-text);
+    font-size: 0.9rem;
+    margin-bottom: 0.45rem;
+}
+
+.post-meta p {
+    margin: 0;
+}
+
+.post-reads {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+}
+
 .post h1 {
     margin: 0 0 1rem;
 }
@@ -288,6 +319,57 @@ a:focus-visible {
 .blog-back,
 .post-back {
     margin-top: 1.5rem;
+}
+
+.post-feedback {
+    margin-top: 2rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--surface-border);
+    background: var(--surface);
+    border-radius: 12px;
+}
+
+.post-feedback-title {
+    margin: 0 0 0.65rem;
+    font-weight: 600;
+}
+
+.post-feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.vote-button {
+    border: 1px solid var(--surface-border);
+    background: #ffffff;
+    color: var(--text-color);
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.vote-button:hover {
+    border-color: var(--accent);
+}
+
+.vote-button:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.vote-button.is-selected {
+    border-color: var(--accent);
+    background: rgba(47, 111, 109, 0.08);
+}
+
+.post-feedback-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.88rem;
+    color: var(--soft-text);
 }
 
 /* Links inside the header card */
@@ -372,5 +454,10 @@ a:focus-visible {
 
     .post-date {
         white-space: normal;
+    }
+
+    .post-meta {
+        flex-wrap: wrap;
+        gap: 0.5rem;
     }
 }

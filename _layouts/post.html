@@ -1,14 +1,40 @@
 ---
 layout: default
 ---
+{% assign post_counter_slug = page.slug | default: page.url | slugify %}
 
 <section class="container">
   <article class="post">
-    <p class="post-date">{{ page.date | date: "%B %-d, %Y" }}</p>
+    <div class="post-meta">
+      <p class="post-date">{{ page.date | date: "%B %-d, %Y" }}</p>
+      <p
+        class="post-reads"
+        id="post-read-counter"
+        data-counter-namespace="{{ site.counter_namespace }}"
+        data-counter-key="post-{{ post_counter_slug }}-reads">
+        Reads: <span class="counter-value">...</span>
+      </p>
+    </div>
     <h1>{{ page.title }}</h1>
     <div class="post-body">
       {{ content }}
     </div>
+    <section
+      class="post-feedback"
+      id="post-feedback"
+      data-counter-namespace="{{ site.counter_namespace }}"
+      data-counter-prefix="post-{{ post_counter_slug }}">
+      <p class="post-feedback-title">Was this post helpful?</p>
+      <div class="post-feedback-actions">
+        <button type="button" class="vote-button" data-vote-type="like">
+          Like (<span data-vote-count="like">0</span>)
+        </button>
+        <button type="button" class="vote-button" data-vote-type="dislike">
+          Dislike (<span data-vote-count="dislike">0</span>)
+        </button>
+      </div>
+      <p class="post-feedback-note" data-vote-note></p>
+    </section>
     <p class="post-back">
       <a href="{{ '/blog/' | relative_url }}">← Back to blog</a>
     </p>
