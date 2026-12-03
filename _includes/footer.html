@@ -1,3 +1,10 @@
 <footer class="site-footer">
     © {{ "now" | date: "%Y" }} Ali Arastehfard
+    <p
+        class="site-views"
+        id="site-view-counter"
+        data-counter-namespace="{{ site.counter_namespace }}"
+        data-counter-key="site-views">
+        Site views: <span class="counter-value">...</span>
+    </p>
 </footer>

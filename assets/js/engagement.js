@@ -3,6 +3,23 @@
 (function () {
   var API_BASE = "https://api.countapi.xyz";
 
+  function getLocalCounterStorageKey(namespace, key) {
+    return "counter:local:" + namespace + ":" + key;
+  }
+
+  function getLocalCounter(namespace, key) {
+    var raw = localStorage.getItem(getLocalCounterStorageKey(namespace, key));
+    var parsed = Number(raw);
+    if (Number.isFinite(parsed) && parsed >= 0) {
+      return parsed;
+    }
+    return 0;
+  }
+
+  function setLocalCounter(namespace, key, value) {
+    localStorage.setItem(getLocalCounterStorageKey(namespace, key), String(value));
+  }
+
   function toCountString(value) {
     return Number(value || 0).toLocaleString();
   }
@@ -37,7 +54,17 @@
     try {
       return await fetchCounterValue("get", namespace, key);
     } catch (_error) {
-      return 0;
+      return getLocalCounter(namespace, key);
+    }
+  }
+
+  async function hitCounter(namespace, key) {
+    try {
+      return await fetchCounterValue("hit", namespace, key);
+    } catch (_error) {
+      var nextValue = getLocalCounter(namespace, key) + 1;
+      setLocalCounter(namespace, key, nextValue);
+      return nextValue;
     }
   }
 
@@ -67,7 +94,7 @@
 
     var count = alreadyCounted
       ? await getCounter(namespace, key)
-      : await fetchCounterValue("hit", namespace, key);
+      : await hitCounter(namespace, key);
 
     if (!alreadyCounted) {
       sessionStorage.setItem(sessionKey, "1");
@@ -93,7 +120,7 @@
 
     var count = alreadyCounted
       ? await getCounter(namespace, key)
-      : await fetchCounterValue("hit", namespace, key);
+      : await hitCounter(namespace, key);
 
     if (!alreadyCounted) {
       sessionStorage.setItem(sessionKey, "1");
@@ -125,21 +152,12 @@
 
   async function loadVoteCounts(container, namespace, prefix) {
     var likeEl = container.querySelector('[data-vote-count="like"]');
-    var dislikeEl = container.querySelector('[data-vote-count="dislike"]');
-
     var likeKey = prefix + "-likes";
-    var dislikeKey = prefix + "-dislikes";
 
-    var values = await Promise.all([
-      getCounter(namespace, likeKey),
-      getCounter(namespace, dislikeKey),
-    ]);
+    var likes = await getCounter(namespace, likeKey);
 
     if (likeEl) {
-      likeEl.textContent = toCountString(values[0]);
-    }
-    if (dislikeEl) {
-      dislikeEl.textContent = toCountString(values[1]);
+      likeEl.textContent = toCountString(likes);
     }
   }
 
@@ -175,7 +193,7 @@
 
         button.disabled = true;
         try {
-          await fetchCounterValue("hit", namespace, prefix + "-" + voteType + "s");
+          await hitCounter(namespace, prefix + "-" + voteType + "s");
           localStorage.setItem(storageKey, voteType);
           await loadVoteCounts(container, namespace, prefix);
           setVoteUiState(container, voteType);
