@@ -53,7 +53,7 @@ Through a series of mathematical derivations, the authors obtain the following l
 
 $$
 \begin{aligned}
-&\geq \max_{\chi_\phi(C^{\mathrm{curr}})}
+&\max_{\chi_\phi(C^{\mathrm{curr}})}
 \mathbb{E}_{c^{\mathrm{curr}}\sim\chi_\phi(\cdot)}
 \Bigg[
 \sum_{r^{\mathrm{curr}}\in R}
