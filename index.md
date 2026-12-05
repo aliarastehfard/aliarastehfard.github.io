@@ -6,7 +6,9 @@ description: Ph.D. candidate at UConn researching secure and privacy-preserving 
 
 ## About me
 
-Hi! I'm Ali Arastehfard, a Ph.D. candidate at the University of Connecticut. My research focuses on secure and privacy-preserving computing, particularly secure knowledge retrieval and trustworthy AI.
+Hi! I'm Ali Arastehfard, a Ph.D. candidate at the University of Connecticut. My research focuses on privacy and security, particularly in artificial intelligence and information retrieval.
+
+Through my research, I have developed cryptographic techniques for privacy-preserving machine learning and information retrieval. More recently, I have also been exploring security challenges in large language models, particularly those related to model protection and knowledge distillation.
 
 Outside of research, I enjoy playing tennis, hiking new trails, and reading books—especially on social and behavioral psychology.
 
